@@ -1,0 +1,50 @@
+/* Emberline Command — page shell. The game itself is one 1280x800 canvas,
+   scaled to fit the window while keeping its aspect ratio. */
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: #120e24 radial-gradient(1200px 700px at 50% 30%, #241b45 0%, #120e24 70%);
+  font-family: Georgia, 'Times New Roman', serif;
+  color: #f4ead8;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+#game {
+  width: min(1280px, 98vw, calc(94vh * 1.6));
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 180, 84, 0.25),
+    0 0 90px rgba(255, 140, 60, 0.12);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+/* Screenshot staging (?shot=...): the canvas fills the frame exactly. */
+body.shot #stage { display: block; padding: 0; min-height: 0; height: 800px; }
+body.shot #game {
+  width: 1280px; height: 800px; max-width: none; max-height: none;
+  display: block; border-radius: 0; box-shadow: none;
+}
+body.shot #fallback { display: none; }
+
+#fallback {
+  margin: 0;
+  font-size: 13px;
+  color: #8d84a8;
+  text-align: center;
+}
